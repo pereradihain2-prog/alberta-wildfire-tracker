@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberta Wildfire Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="/static/style.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="header">
+        <h1>🔥 Alberta Wildfire Tracker</h1>
+        <p>Real wildfire data from the Government of Alberta (2006–2025)</p>
+    </div>
+    <div id="controls">
+        <label>Year: <span id="year-label">All</span></label>
+        <input type="range" id="year-slider" min="2006" max="2025" step="1"/>
+        <button id="reset-btn">Show All Years</button>
+    </div>
+    <div id="stats">
+        <span class="stat-card">🔥 Fires shown: <strong id="fire-count">0</strong></span>
+        <span class="stat-card">🌲 Hectares burned: <strong id="hectares">0</strong></span>
+    </div>
+    <div id="charts-panel">
+        <div class="chart-box">
+            <h3>Fires by Cause</h3>
+            <div class="chart-canvas-wrap"><canvas id="cause-chart"></canvas></div>
+        </div>
+        <div class="chart-box">
+            <h3>Fires by Month</h3>
+            <div class="chart-canvas-wrap"><canvas id="month-chart"></canvas></div>
+        </div>
+    </div>
+    <div class="map-wrapper">
+        <div id="map"></div>
+        <div class="map-legend">
+            <div class="legend-item">🔴 Catastrophic (E)</div>
+            <div class="legend-item">🟠 Major (D)</div>
+            <div class="legend-item">🟡 Significant (C)</div>
+            <div class="legend-item">🟡 Minor (A/B)</div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/map.js"></script>
+</body>
+</html>
