@@ -32,6 +32,9 @@ const MONTH_FULL = ['January','February','March','April','May','June','July','Au
 
 Chart.defaults.font.family = "'Poppins', sans-serif";
 Chart.defaults.font.size = 9;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    Chart.defaults.animation = false;
+}
 
 function getColor(sizeClass) {
     return sizeClass === 'E' ? '#ff5a1f' :
@@ -55,9 +58,9 @@ function deltaText(delta, vsYear) {
 }
 
 function updateStats(fires) {
-    document.getElementById('fire-count').textContent = fires.length.toLocaleString();
+    countUp(document.getElementById('fire-count'), fires.length);
     const hectares = fires.reduce((sum, f) => sum + (f.CURRENT_SIZE || 0), 0);
-    document.getElementById('hectares').textContent = hectares.toLocaleString(undefined, {maximumFractionDigits: 0});
+    countUp(document.getElementById('hectares'), hectares);
 
     const firesCaption = document.getElementById('fires-caption');
     const hectaresCaption = document.getElementById('hectares-caption');
@@ -77,10 +80,11 @@ function updateStats(fires) {
     const dateEl = document.getElementById('largest-fire-date');
     if (fires.length) {
         const largest = fires.reduce((a, b) => (b.CURRENT_SIZE || 0) > (a.CURRENT_SIZE || 0) ? b : a);
-        largestEl.textContent = fmt(largest.CURRENT_SIZE);
+        countUp(largestEl, largest.CURRENT_SIZE || 0);
         nameEl.textContent = largest.FIRE_NAME || largest.FIRE_NUMBER || largest.GENERAL_CAUSE || '—';
         dateEl.textContent = largest.FIRE_START_DATE || String(largest.YEAR);
     } else {
+        cancelAnimationFrame(largestEl._raf);
         largestEl.textContent = '—';
         nameEl.textContent = 'No fires in selection';
         dateEl.textContent = '';
@@ -289,6 +293,7 @@ fetch('/api/fires')
     .then(response => response.json())
     .then(fires => {
         allFires = fires;
+        clearSkeletons();
         renderFires(allFires);
         updateStats(allFires);
         updateCharts(allFires);

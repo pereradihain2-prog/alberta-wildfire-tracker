@@ -62,13 +62,14 @@ function applyFilters() {
         `).addTo(markers);
     });
 
-    countEl.textContent = filtered.length.toLocaleString();
+    countUp(countEl, filtered.length);
 }
 
 fetch('/api/fires')
     .then(r => r.json())
     .then(fires => {
         allFires = fires;
+        clearSkeletons();
 
         const years = [...new Set(fires.map(f => f.YEAR))].sort();
         years.forEach(y => {

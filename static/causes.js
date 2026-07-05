@@ -1,9 +1,13 @@
 Chart.defaults.font.family = "'Poppins', sans-serif";
 Chart.defaults.font.size = 10;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    Chart.defaults.animation = false;
+}
 
 fetch('/api/causes')
     .then(r => r.json())
     .then(causes => {
+        clearSkeletons();
         new Chart(document.getElementById('causes-chart'), {
             type: 'bar',
             data: {

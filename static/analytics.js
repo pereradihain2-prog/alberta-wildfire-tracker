@@ -1,5 +1,8 @@
 Chart.defaults.font.family = "'Poppins', sans-serif";
 Chart.defaults.font.size = 10;
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    Chart.defaults.animation = false;
+}
 
 const AXIS_STYLE = {
     ticks: { color: 'rgba(200,205,215,0.65)' },
@@ -14,6 +17,7 @@ const CLASS_COLORS = {
 fetch('/api/analytics')
     .then(r => r.json())
     .then(data => {
+        clearSkeletons();
         const years = data.by_year.map(d => d.YEAR);
 
         new Chart(document.getElementById('year-chart'), {

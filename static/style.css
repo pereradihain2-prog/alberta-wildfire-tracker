@@ -134,6 +134,67 @@ body::after {
     white-space: nowrap;
 }
 
+/* Staggered entrance — delay is set per-card in base.html */
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-in {
+    animation: card-in 0.5s ease-out backwards;
+}
+
+/* Loading shimmer while API data is in flight */
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton {
+    display: inline-block;
+    color: transparent !important;
+    border-radius: 10px;
+    background: linear-gradient(100deg,
+        rgba(255, 255, 255, 0.05) 40%,
+        rgba(255, 255, 255, 0.13) 50%,
+        rgba(255, 255, 255, 0.05) 60%) !important;
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+    min-width: 70px;
+    min-height: 0.9em;
+    pointer-events: none;
+}
+
+.skeleton * {
+    visibility: hidden;
+}
+
+/* Shared card hover: lift, brighten border, deepen shadow */
+.stat-card,
+.chart-box,
+.table-card,
+.breakdown-card,
+.about-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover,
+.chart-box:hover,
+.table-card:hover,
+.breakdown-card:hover,
+.about-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
 .mono {
     font-family: var(--font-mono);
 }
@@ -184,13 +245,12 @@ body::after {
 }
 
 .brand-flame {
-    font-size: 2.6rem;
-    line-height: 1;
+    display: inline-flex;
+    color: var(--ember);
     filter: drop-shadow(0 6px 20px rgba(255, 90, 31, 0.45));
 }
 
 .brand-flame-sm {
-    font-size: 1.35rem;
     filter: drop-shadow(0 2px 10px rgba(255, 90, 31, 0.4));
 }
 
@@ -222,6 +282,8 @@ body::after {
 }
 
 .nav-link {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 13px;
@@ -234,6 +296,23 @@ body::after {
     font-size: 0.88rem;
     text-decoration: none;
     transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ember glow that slides in from the left on hover */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 90, 31, 0.16), transparent 70%);
+    opacity: 0;
+    transform: translateX(-35%);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+    transform: translateX(0);
 }
 
 .nav-link:hover {
@@ -471,13 +550,6 @@ body::after {
     padding: 20px 22px 16px;
     min-height: 158px;
     overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .stat-head {
@@ -560,13 +632,6 @@ body::after {
     flex-direction: column;
     padding: 20px 24px;
     height: 280px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.chart-box:hover {
-    transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 14px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .tall-chart {

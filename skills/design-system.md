@@ -65,12 +65,24 @@ background:
 The image is local (static/img/forest.jpg). The final gradient is the fallback if it fails. A subtle grain overlay sits on body::after at 0.05 opacity. Do not add more glows or gradients.
 
 ## Sidebar (shared, every page)
-Fixed left, 240px, full glass recipe. Top: the single 🔥 (with ember drop-shadow) + "Alberta Wildfire" (Poppins 600) + "Intelligence" beneath (JetBrains Mono, uppercase, small, var(--smoke)).
+Fixed left, 240px, full glass recipe. Top: Lucide flame SVG in var(--ember) with ember drop-shadow + "Alberta Wildfire" (Poppins 600) + "Intelligence" beneath (JetBrains Mono, uppercase, small, var(--smoke)).
 - Nav links: Inter 500, icon + label, radius 14px, 3px transparent left border
 - Active: ember-tinted background, 3px var(--ember) left border, var(--ember) text
 - Hover: glass lift (translateX 2px) + subtle glow
 - Bottom: glass card with data credit + real "Download CSV" button → /api/fires
 - Under 768px: collapses behind a top hamburger bar; the open sidebar uses var(--sidebar-bg) for contrast over content
+
+## Icons
+All icons are inline Lucide SVGs (lucide.dev): `fill="none" stroke="currentColor" stroke-width="2"`, sized 18–22px (15px ok for dense inline spots like insights). They inherit color from the parent, so tint via the `.ember-icon` / `.forest-icon` / `.amber-icon` wrapper classes. Set: flame (logo + causes + fires KPI), layout-dashboard, map, bar-chart-3, info (nav); trees, triangle-alert, calendar (KPIs). NO emoji anywhere, NO icon fonts, NO image icons.
+
+## Motion (calm and expensive-feeling, never bouncy)
+Everything respects prefers-reduced-motion — CSS animations die via the global reset; JS (countUp, Chart.js) checks matchMedia explicitly.
+- Page load: `.glass-card` gets `.card-in` (fade + rise 12px, 500ms ease-out) with a 60ms stagger set in base.html (capped at 600ms)
+- KPI numbers: `countUp(el, value)` (defined in base.html) — 0 → value over 1s, cubic ease-out, on load and every filter change
+- Card hover: translateY(-3px), border rgba(255,255,255,0.28), deeper shadow — 200ms ease (one shared rule; don't add per-card hover rules)
+- Nav links: ember gradient slides in from the left on hover (::before, 250ms)
+- Charts: Chart.js default grow-from-baseline animation; sparklines stay `animation: false`
+- Loading: `.skeleton` glass shimmer on KPI values, chart wraps, and insight spans; page scripts call `clearSkeletons()` as soon as data arrives
 
 ## Component details
 ### Slider
@@ -101,7 +113,7 @@ Every config: `responsive: true, maintainAspectRatio: false`.
 ## Forbidden
 - Bright/cream backgrounds
 - Purple, teal, blue accents — warm wildfire palette + forest green only
-- Emoji anywhere except the single 🔥 sidebar logo
+- Emoji anywhere — every icon is an inline Lucide SVG
 - Any font besides Poppins and JetBrains Mono
 - Font weight 700+ — big numbers are light (300/400), the vibe is airy not bulky
 - Inline styles in HTML (legend/filter dots excepted — they're data-driven colors)
