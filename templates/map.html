@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Map Explorer — Alberta Wildfire Tracker{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Map Explorer</h1>
+        <p>Every recorded wildfire, 2006–2025 — filter by year, cause, and size class</p>
+    </div>
+    <div class="glass-pill mono">Last Updated: {{ last_updated }}</div>
+</div>
+
+<div class="explorer-layout">
+    <aside class="glass-card explorer-filters">
+        <span class="eyebrow">Filters</span>
+
+        <label class="filter-label" for="filter-year">Year</label>
+        <select id="filter-year" class="glass-select">
+            <option value="all">All Years</option>
+        </select>
+
+        <label class="filter-label" for="filter-cause">Cause</label>
+        <select id="filter-cause" class="glass-select">
+            <option value="all">All Causes</option>
+        </select>
+
+        <span class="filter-label">Size Class</span>
+        <div class="checks" id="filter-classes">
+            <label><input type="checkbox" value="E" checked/> <span class="dot" style="background:#ff5a1f"></span> Catastrophic (E)</label>
+            <label><input type="checkbox" value="D" checked/> <span class="dot" style="background:#ff9500"></span> Major (D)</label>
+            <label><input type="checkbox" value="C" checked/> <span class="dot" style="background:#ffbb00"></span> Significant (C)</label>
+            <label><input type="checkbox" value="B" checked/> <span class="dot" style="background:#ffd60a"></span> Minor (B)</label>
+            <label><input type="checkbox" value="A" checked/> <span class="dot" style="background:#ffd60a"></span> Minor (A)</label>
+        </div>
+
+        <div class="filter-result">
+            <span class="eyebrow">Fires on map</span>
+            <strong id="explorer-count" class="stat-value">0</strong>
+        </div>
+    </aside>
+
+    <section class="map-wrapper glass-card explorer-map-wrap">
+        <div id="explorer-map"></div>
+        <span class="glass-pill map-title">Wildfire Density Map</span>
+        <button id="layer-toggle" class="map-layer-btn" aria-label="Toggle map layer" title="Toggle satellite / dark map">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </button>
+        <div class="map-legend">
+            <div class="legend-item"><span class="dot" style="background:#ff5a1f"></span>Catastrophic (E)</div>
+            <div class="legend-item"><span class="dot" style="background:#ff9500"></span>Major (D)</div>
+            <div class="legend-item"><span class="dot" style="background:#ffbb00"></span>Significant (C)</div>
+            <div class="legend-item"><span class="dot" style="background:#ffd60a"></span>Minor (A/B)</div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/explorer.js"></script>
+{% endblock %}

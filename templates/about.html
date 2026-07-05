@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}About — Alberta Wildfire Tracker{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>About</h1>
+        <p>What this project is, where the data comes from, and how it's built</p>
+    </div>
+    <div class="glass-pill mono">Last Updated: {{ last_updated }}</div>
+</div>
+
+<div class="about-grid">
+    <section class="glass-card about-card">
+        <span class="eyebrow">The Project</span>
+        <h3>Alberta Wildfire Intelligence</h3>
+        <p>An interactive dashboard for exploring two decades of wildfire activity across Alberta.
+           Filter more than 27,000 recorded fires by year, cause, and severity; see where they ignited
+           on the density map; and dig into long-term trends in the analytics views.</p>
+        <p>Wildfire size classes range from A (under 0.1 ha) to E (over 200 ha). Every number shown in
+           this app is computed live from the source records — nothing is hand-typed.</p>
+    </section>
+
+    <section class="glass-card about-card">
+        <span class="eyebrow">Data Source</span>
+        <h3>Government of Alberta</h3>
+        <p>Historical wildfire data (2006–2025) published by Alberta Wildfire, Government of Alberta.
+           The dataset includes ignition coordinates, discovery dates, general and true cause,
+           size classes, and final burned area for each fire.</p>
+        <a class="btn-glass" href="/api/fires" download="alberta-wildfires.json">Download the dataset</a>
+    </section>
+
+    <section class="glass-card about-card">
+        <span class="eyebrow">Tech Stack</span>
+        <h3>How it's built</h3>
+        <ul class="stack-list">
+            <li><strong>Flask + pandas</strong> — serves pages and aggregates the CSV into JSON APIs</li>
+            <li><strong>Leaflet</strong> — interactive maps with per-fire severity markers</li>
+            <li><strong>Chart.js</strong> — cause, month, yearly-trend, and size-class charts</li>
+            <li><strong>Vanilla CSS</strong> — glassmorphism design system, no framework</li>
+        </ul>
+        <p class="built-by mono">Built by Dihain Perera — a data visualization study.</p>
+    </section>
+</div>
+{% endblock %}

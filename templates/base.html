@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Alberta Wildfire Tracker{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css"/>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+        <div class="brand">
+            <img class="brand-logo brand-logo-sm" src="/static/img/logo.svg" alt="Alberta Wildfire logo"/>
+            <span class="brand-text">Alberta Wildfire</span>
+        </div>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand brand-vertical">
+            <img class="brand-logo" src="/static/img/logo.svg" alt="Alberta Wildfire logo"/>
+            <div>
+                <span class="brand-text">Alberta Wildfire</span>
+                <span class="brand-sub">Intelligence</span>
+            </div>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+            <a href="/" class="nav-link {% if active == 'dashboard' %}active{% endif %}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a href="/map" class="nav-link {% if active == 'map' %}active{% endif %}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 8 3 16 6 23 3 23 18 16 21 8 18 1 21"/><line x1="8" y1="3" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="21"/></svg>
+                Map Explorer
+            </a>
+            <a href="/analytics" class="nav-link {% if active == 'analytics' %}active{% endif %}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="4" y2="10"/><line x1="10" y1="20" x2="10" y2="4"/><line x1="16" y1="20" x2="16" y2="14"/><line x1="22" y1="20" x2="22" y2="8"/></svg>
+                Analytics
+            </a>
+            <a href="/causes" class="nav-link {% if active == 'causes' %}active{% endif %}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8"/><path d="m4.9 4.9 5.7 5.7"/><path d="M2 12h8"/><circle cx="12" cy="12" r="2"/><path d="M12 14v8"/><path d="m19.1 19.1-5.7-5.7"/><path d="M14 12h8"/></svg>
+                Causes
+            </a>
+            <a href="/about" class="nav-link {% if active == 'about' %}active{% endif %}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="10" x2="12" y2="16"/><circle cx="12" cy="7.5" r="0.5" fill="currentColor"/></svg>
+                About
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="glass-card source-card">
+                <span class="eyebrow">Data Source</span>
+                <p>Government of Alberta<br>2006–2025</p>
+                <a class="btn-ghost" href="/api/fires" download="alberta-wildfires.json">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download CSV
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="content" id="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        const navToggle = document.getElementById('nav-toggle');
+        const sidebar = document.getElementById('sidebar');
+        navToggle.addEventListener('click', () => {
+            const open = sidebar.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', open);
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Causes — Alberta Wildfire Tracker{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Causes</h1>
+        <p>What starts Alberta's wildfires — a deep dive into GENERAL_CAUSE</p>
+    </div>
+    <div class="glass-pill mono">Last Updated: {{ last_updated }}</div>
+</div>
+
+<section class="glass-card chart-box tall-chart">
+    <div class="chart-head">
+        <h3>Fires by Cause</h3>
+        <span class="glass-pill mono">2006–2025</span>
+    </div>
+    <div class="chart-canvas-wrap"><canvas id="causes-chart"></canvas></div>
+</section>
+
+<div class="causes-grid">
+    <section class="glass-card breakdown-card">
+        <span class="eyebrow">Human vs Natural</span>
+        <div class="split-bar" aria-hidden="true">
+            <div class="split-human" id="split-human"></div>
+            <div class="split-natural" id="split-natural"></div>
+        </div>
+        <div class="split-legend">
+            <span><span class="dot" style="background:var(--ember)"></span> <strong id="human-pct">—</strong> Human-linked</span>
+            <span><span class="dot" style="background:var(--forest)"></span> <strong id="natural-pct">—</strong> Lightning</span>
+        </div>
+        <div id="causes-breakdown" class="breakdown-text"></div>
+    </section>
+
+    <section class="glass-card table-card">
+        <div class="chart-head">
+            <h3>Cause Details</h3>
+            <span class="glass-pill mono">all recorded fires</span>
+        </div>
+        <div class="table-scroll">
+            <table id="causes-table">
+                <thead>
+                    <tr><th>Cause</th><th class="num">Fires</th><th class="num">Hectares</th><th class="num">Avg Size</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/causes.js"></script>
+{% endblock %}

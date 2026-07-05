@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics — Alberta Wildfire Tracker{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Analytics</h1>
+        <p>Long-term trends across two decades of Alberta wildfire records</p>
+    </div>
+    <div class="glass-pill mono">Last Updated: {{ last_updated }}</div>
+</div>
+
+<section class="glass-card chart-box tall-chart">
+    <div class="chart-head">
+        <h3>Fires by Year</h3>
+        <span class="glass-pill mono">2006–2025</span>
+    </div>
+    <div class="chart-canvas-wrap"><canvas id="year-chart"></canvas></div>
+</section>
+
+<div class="analytics-grid">
+    <section class="glass-card chart-box tall-chart">
+        <div class="chart-head">
+            <h3>Size Class Breakdown</h3>
+            <span class="glass-pill mono">Share of fires</span>
+        </div>
+        <div class="chart-canvas-wrap"><canvas id="class-chart"></canvas></div>
+    </section>
+
+    <section class="glass-card table-card">
+        <div class="chart-head">
+            <h3>Top 10 Largest Fires</h3>
+            <span class="glass-pill mono">by hectares</span>
+        </div>
+        <div class="table-scroll">
+            <table id="top-fires-table">
+                <thead>
+                    <tr><th>#</th><th>Fire</th><th>Year</th><th>Cause</th><th>Class</th><th class="num">Hectares</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/analytics.js"></script>
+{% endblock %}
