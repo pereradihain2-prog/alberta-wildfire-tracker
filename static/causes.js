@@ -11,7 +11,7 @@ fetch('/api/causes')
                 datasets: [{
                     data: causes.map(c => c.count),
                     backgroundColor: causes.map(c =>
-                        c.GENERAL_CAUSE === 'Lightning' ? 'rgba(74,222,128,0.8)' : 'rgba(255,149,0,0.85)'),
+                        c.GENERAL_CAUSE === 'Lightning' ? 'rgba(74,222,128,0.8)' : 'rgba(255,90,31,0.8)'),
                     borderRadius: 5,
                     borderSkipped: false
                 }]
@@ -22,12 +22,12 @@ fetch('/api/causes')
                 plugins: { legend: { display: false } },
                 scales: {
                     x: {
-                        ticks: { color: 'rgba(190,198,210,0.6)', autoSkip: false, maxRotation: 45, minRotation: 30 },
+                        ticks: { color: 'rgba(200,205,215,0.65)', autoSkip: false, maxRotation: 45, minRotation: 30 },
                         grid: { display: false },
                         border: { display: false }
                     },
                     y: {
-                        ticks: { color: 'rgba(190,198,210,0.6)', maxTicksLimit: 6 },
+                        ticks: { color: 'rgba(200,205,215,0.65)', maxTicksLimit: 6 },
                         grid: { color: 'rgba(255,255,255,0.06)' },
                         border: { display: false }
                     }

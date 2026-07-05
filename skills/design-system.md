@@ -2,133 +2,107 @@
 The single source of truth for every visual decision. If a value isn't in this file, don't invent it — ask.
 
 ## Design concept
-"Emergency operations center at night." The feeling of a wildfire command room: dark, focused, data glowing against the darkness. The map is the hero — everything else is instrumentation around it. Disciplined, quiet panels; ONE bold signature element (the ember glow header).
+"Frosted glass over a foggy pine forest." A premium multi-page environmental analytics app: every panel is layered glass floating over a darkened forest background. Cinematic, moody, elegant — never bright. Numbers are the heroes; panels are quiet instrumentation.
 
 NOT: a marketing site, a dashboard template, a generic AI gradient app.
 
-## Color tokens (CSS variables — define once in :root)
+## Color tokens (CSS variables — defined once in :root in style.css)
 ```css
 :root {
-  --bg: #080c14;              /* night sky over boreal forest */
-  --bg-deep: #05070d;         /* deepest layer, page edges */
-  --surface: rgba(255,255,255,0.04);   /* glass panel fill */
-  --surface-hover: rgba(255,255,255,0.07);
-  --border: rgba(255,255,255,0.08);
-  --ember: #ff4500;           /* primary accent — fire */
-  --ember-glow: rgba(255,69,0,0.35);
-  --warning: #ff9500;         /* orange — major fires */
-  --caution: #ffd60a;         /* yellow — smaller fires */
-  --smoke: rgba(200,200,210,0.55);  /* muted labels */
-  --text: #f2f2f5;
+    --bg: #0a0e14;                            /* base page color under the image */
+    --bg-panel: rgba(20, 26, 36, 0.55);       /* darker fills (selects) */
+    --glass: rgba(255, 255, 255, 0.10);       /* glass panel fill */
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --ember: #ff5a1f;                         /* primary accent — fire */
+    --ember-soft: rgba(255, 90, 31, 0.15);
+    --amber: #ff9500;                         /* major fires, secondary warm */
+    --forest: #4ade80;                        /* soft green — secondary data */
+    --smoke: rgba(200, 205, 215, 0.65);       /* muted labels */
+    --text: #eef1f5;
+    --sidebar-bg: rgba(12, 16, 22, 0.85);     /* dark glass for map overlays + mobile sidebar */
 }
 ```
-Never use raw hex values in component CSS — always the variables.
+Severity scale (map markers + legends): E = var(--ember) "Catastrophic", D = #ff9500 "Major", C = #ffbb00 "Significant", A/B = #ffd60a "Minor".
+Never use raw hex values in component CSS when a variable exists.
 
 ## Typography
-Import in HTML head:
+Light, airy, geometric — never bulky. No weight above 600 anywhere.
+Import in base.html head:
 ```html
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
-- Display (big numbers, main title): 'Bebas Neue', letter-spacing 0.02em
-- Everything else: 'Inter'
-- Labels/eyebrows: Inter 600, 0.72rem, uppercase, letter-spacing 0.08em, color var(--smoke)
-- Body: Inter 400, 0.9rem
-- NO other fonts. NO Arial fallback showing.
+- 'Poppins' (`--font-display` and `--font-body`) — everything except mono details. Big numbers stay LIGHT (300/400); headings 500; brand/buttons 600 max
+- 'JetBrains Mono' 400 (`--font-mono`) — timestamps, eyebrows, data captions, table numbers
+- NO other fonts. No visible system-font fallback.
 
 ## Type scale
-- Page title: Bebas Neue 3.2rem
-- Stat numbers: Bebas Neue 2.8rem, color var(--ember)
-- Card headings: Inter 600 0.72rem uppercase (eyebrow style)
-- Subtitle: Inter 400 0.9rem var(--smoke)
+- Dashboard hero title: Poppins 500, 3rem (other page titles 2.6rem)
+- Year number: Poppins 300, 3rem
+- Stat numbers: Poppins 400, 1.9rem
+- Eyebrows / card headings: JetBrains Mono 500, 0.66–0.7rem, uppercase, letter-spacing 0.16em, var(--smoke)
+- Body: Poppins 400, 0.82–0.9rem
 
-## Glassmorphism recipe (all panels/cards)
+## Glassmorphism recipe (every panel/card/sidebar)
 ```css
-background: var(--surface);
-backdrop-filter: blur(16px);
--webkit-backdrop-filter: blur(16px);
-border: 1px solid var(--border);
-border-radius: 16px;
-box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+background: var(--glass);
+backdrop-filter: blur(22px) saturate(130%);
+-webkit-backdrop-filter: blur(22px) saturate(130%);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 ```
+Pills use the same recipe with border-radius 999px. Map overlays (legend, layer button) use var(--sidebar-bg) instead of var(--glass) so they stay readable over bright satellite tiles.
 
-## Signature element (the ONE bold thing)
-Behind the header only: a fixed radial glow suggesting distant fire on the horizon.
+## Background (all pages, on body::before, fixed)
+Misty and readable, not near-black — the forest should be visible through the overlay.
 ```css
-body::before {
-  content: '';
-  position: fixed;
-  top: -30vh; left: 50%;
-  transform: translateX(-50%);
-  width: 90vw; height: 60vh;
-  background: radial-gradient(ellipse at center,
-    rgba(255,69,0,0.12) 0%,
-    rgba(255,69,0,0.04) 40%,
-    transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
+background:
+    radial-gradient(700px 420px at 88% 4%, rgba(255, 90, 31, 0.09), transparent 70%),
+    linear-gradient(135deg, rgba(26, 36, 30, 0.55), rgba(22, 28, 38, 0.64)),
+    url('img/forest.jpg') center / cover no-repeat,
+    linear-gradient(135deg, #17221b 0%, #141a24 60%, #1a1216 100%);
 ```
-Everything else stays quiet. Do not add more glows, animations, or gradients elsewhere.
+The image is local (static/img/forest.jpg). The final gradient is the fallback if it fails. A subtle grain overlay sits on body::after at 0.05 opacity. Do not add more glows or gradients.
 
-## Layout spec (top to bottom)
-1. **Header** — transparent, centered, padding 28px 20px 20px. Title + subtitle. Bottom border: 1px solid var(--ember) with box-shadow 0 2px 24px var(--ember-glow)
-2. **Controls** — ONE centered glass pill, max-width 640px, margin 16px auto, padding 12px 24px. Contains: year label, slider, reset button in a flex row, gap 16px
-3. **Stats row** — flex, centered, gap 16px, margin 16px auto. Two glass cards, each min-width 220px, padding 16px 28px, text-align center. Eyebrow label on top, Bebas Neue number below
-4. **Charts row** — flex, gap 16px, padding 0 20px, height 240px. Two glass cards, each flex:1, padding 16px. Eyebrow heading + canvas filling remaining space
-5. **Map** — width 100%, height calc(100vh - 470px), min-height 380px, margin-top 16px, no border-radius (full bleed)
+## Sidebar (shared, every page)
+Fixed left, 240px, full glass recipe. Top: the single 🔥 (with ember drop-shadow) + "Alberta Wildfire" (Poppins 600) + "Intelligence" beneath (JetBrains Mono, uppercase, small, var(--smoke)).
+- Nav links: Inter 500, icon + label, radius 14px, 3px transparent left border
+- Active: ember-tinted background, 3px var(--ember) left border, var(--ember) text
+- Hover: glass lift (translateX 2px) + subtle glow
+- Bottom: glass card with data credit + real "Download CSV" button → /api/fires
+- Under 768px: collapses behind a top hamburger bar; the open sidebar uses var(--sidebar-bg) for contrast over content
 
 ## Component details
 ### Slider
-```css
-accent-color: var(--ember);
-```
-### Reset button
-```css
-background: var(--ember); color: #fff; border: none;
-padding: 8px 18px; border-radius: 8px;
-font: 600 0.85rem 'Inter'; cursor: pointer;
-transition: all 0.15s ease;
-```
-Hover: background #ff5a1a, transform translateY(-1px)
+Ember gradient track, ember thumb with pale ring and glow (see #year-slider in style.css).
 
-### Map legend (floating, bottom-left of map)
-Glass recipe, compact: padding 10px 14px, font-size 0.75rem, z-index 1000, position absolute, bottom 20px, left 12px. Rows: colored dot + severity name.
-Colors: E = var(--ember) "Catastrophic", D = var(--warning) "Major", C = #ffaa00 "Significant", A/B = var(--caution) "Minor"
+### Buttons (.btn-glass / .btn-ghost)
+Glass fill + border, Inter 600. Hover: ember-tinted background, border rgba(255,90,31,0.4), translateY(-1px), soft ember shadow.
 
-### Leaflet popups (override defaults)
-```css
-.leaflet-popup-content-wrapper {
-  background: #10141f; color: var(--text);
-  border: 1px solid var(--border); border-radius: 12px;
-}
-.leaflet-popup-tip { background: #10141f; }
-```
-Values in popups: color var(--ember), font-weight 600
+### Cards on hover
+translateY(-2 to -3px), brighter border, deeper shadow. Always behind a prefers-reduced-motion guard (global reset already handles it).
 
-### Chart.js (in map.js — the ONLY allowed JS change)
-Both chart configs must include:
-```js
-options: {
-  responsive: true,
-  maintainAspectRatio: false,
-  ...
-}
-```
-Bar colors: cause chart var(--ember) → use '#ff4500'; month chart '#ff9500'
-Tick labels: 'rgba(200,200,210,0.55)', font size 10
-Gridlines: color 'rgba(255,255,255,0.05)'
+### Leaflet popups
+Dark glass: rgba(14,19,26,0.92) + blur, var(--glass-border), radius 14px. Values: var(--ember), JetBrains Mono 600.
 
-## Responsive (max-width: 768px)
-- Stats row and charts row: flex-direction column
-- Charts panel height: auto, each chart 200px
-- Controls pill: flex-wrap wrap
-- Title: 2.2rem
+### Chart.js (all pages)
+Every config: `responsive: true, maintainAspectRatio: false`.
+- Font: `Chart.defaults.font.family = "'Poppins', sans-serif"`
+- Cause bars: ember 'rgba(255,90,31,0.8)' (Lightning gets forest green on the Causes page)
+- Month bars: forest green 'rgba(74,222,128,0.8)'
+- Rounded bars: borderRadius 5, borderSkipped false
+- Ticks: 'rgba(200,205,215,0.65)'; gridlines 'rgba(255,255,255,0.06)'; no axis border
+
+## Responsive
+- 1180px: stats 2-col, insights 2-col, analytics/causes grids 1-col
+- 768px: sidebar → hamburger, all grids 1-col, hero pill goes static/centered, title 1.9rem
+- Nothing overflows at 375px
 
 ## Forbidden
-- Cream/beige backgrounds
-- Acid green, purple, teal accents
-- More than one animation
-- Emoji anywhere except the single 🔥 in the title
-- Rounded corners on the map
-- Any font besides Bebas Neue and Inter
-- Inline styles in HTML
+- Bright/cream backgrounds
+- Purple, teal, blue accents — warm wildfire palette + forest green only
+- Emoji anywhere except the single 🔥 sidebar logo
+- Any font besides Poppins and JetBrains Mono
+- Font weight 700+ — big numbers are light (300/400), the vibe is airy not bulky
+- Inline styles in HTML (legend/filter dots excepted — they're data-driven colors)
+- Hardcoded stats or dates — every number and "last updated" is computed

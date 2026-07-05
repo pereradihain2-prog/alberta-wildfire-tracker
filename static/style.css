@@ -3,18 +3,19 @@
 :root {
     --bg: #0a0e14;
     --bg-panel: rgba(20, 26, 36, 0.55);
-    --glass: rgba(255, 255, 255, 0.05);
-    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass: rgba(255, 255, 255, 0.10);
+    --glass-border: rgba(255, 255, 255, 0.18);
     --ember: #ff5a1f;
     --ember-soft: rgba(255, 90, 31, 0.15);
+    --amber: #ff9500;
     --forest: #4ade80;
-    --smoke: rgba(190, 198, 210, 0.6);
+    --smoke: rgba(200, 205, 215, 0.65);
     --text: #eef1f5;
     --sidebar-bg: rgba(12, 16, 22, 0.85);
 
     --font-display: 'Poppins', sans-serif;
     --font-body: 'Poppins', sans-serif;
-    --font-mono: 'Poppins', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 
     --sidebar-w: 240px;
 }
@@ -45,10 +46,10 @@ body::before {
     inset: 0;
     z-index: -2;
     background:
-        radial-gradient(700px 420px at 88% 4%, rgba(255, 90, 31, 0.13), transparent 70%),
-        linear-gradient(135deg, rgba(13, 21, 16, 0.88) 0%, rgba(10, 14, 20, 0.88) 60%, rgba(18, 8, 10, 0.9) 100%),
-        url('https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1920&q=80') center / cover no-repeat,
-        linear-gradient(135deg, #0d1510 0%, #0a0e14 60%, #12080a 100%);
+        radial-gradient(700px 420px at 88% 4%, rgba(255, 90, 31, 0.09), transparent 70%),
+        linear-gradient(135deg, rgba(26, 36, 30, 0.55), rgba(22, 28, 38, 0.64)),
+        url('img/forest.jpg') center / cover no-repeat,
+        linear-gradient(135deg, #17221b 0%, #141a24 60%, #1a1216 100%);
     transform: translateZ(0);
 }
 
@@ -110,11 +111,11 @@ body::after {
 
 .glass-card {
     background: var(--glass);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
     border: 1px solid var(--glass-border);
-    border-radius: 18px;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 .glass-pill {
@@ -122,11 +123,11 @@ body::after {
     align-items: center;
     gap: 8px;
     background: var(--glass);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
     border: 1px solid var(--glass-border);
     border-radius: 999px;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     padding: 8px 16px;
     font-size: 0.75rem;
     color: var(--smoke);
@@ -158,12 +159,12 @@ body::after {
     z-index: 1500;
     display: flex;
     flex-direction: column;
-    background: var(--sidebar-bg);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(130%);
+    -webkit-backdrop-filter: blur(22px) saturate(130%);
     border: 1px solid var(--glass-border);
-    border-radius: 22px;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     padding: 26px 16px 18px;
     overflow-y: auto;
 }
@@ -182,18 +183,15 @@ body::after {
     padding: 6px 8px 14px;
 }
 
-.brand-logo {
-    width: 66px;
-    height: 66px;
-    border-radius: 17px;
-    box-shadow: 0 6px 24px rgba(255, 90, 31, 0.35), 0 2px 8px rgba(0, 0, 0, 0.5);
+.brand-flame {
+    font-size: 2.6rem;
+    line-height: 1;
+    filter: drop-shadow(0 6px 20px rgba(255, 90, 31, 0.45));
 }
 
-.brand-logo-sm {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(255, 90, 31, 0.35);
+.brand-flame-sm {
+    font-size: 1.35rem;
+    filter: drop-shadow(0 2px 10px rgba(255, 90, 31, 0.4));
 }
 
 .brand-text {
@@ -209,10 +207,10 @@ body::after {
     display: block;
     font-family: var(--font-mono);
     font-size: 0.6rem;
-    font-weight: 600;
+    font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.3em;
-    color: var(--ember);
+    color: var(--smoke);
     margin-top: 4px;
 }
 
@@ -230,6 +228,7 @@ body::after {
     padding: 12px 15px;
     border-radius: 14px;
     border: 1px solid transparent;
+    border-left: 3px solid transparent;
     color: var(--smoke);
     font-weight: 500;
     font-size: 0.88rem;
@@ -240,6 +239,7 @@ body::after {
 .nav-link:hover {
     background: var(--glass);
     border-color: var(--glass-border);
+    border-left-color: transparent;
     color: var(--text);
     transform: translateX(2px);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -247,9 +247,10 @@ body::after {
 
 .nav-link.active {
     background: linear-gradient(135deg, rgba(255, 90, 31, 0.2), rgba(255, 90, 31, 0.07));
-    border-color: rgba(255, 90, 31, 0.45);
-    color: #ffab66;
-    box-shadow: 0 0 22px rgba(255, 90, 31, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 90, 31, 0.35);
+    border-left: 3px solid var(--ember);
+    color: var(--ember);
+    box-shadow: 0 0 22px rgba(255, 90, 31, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .nav-link.active svg {
@@ -352,7 +353,7 @@ body::after {
 
 .page-header h1 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 2.6rem;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -361,6 +362,24 @@ body::after {
 .page-header p {
     color: var(--smoke);
     margin-top: 8px;
+}
+
+/* Dashboard hero: centered title, pill pinned top-right */
+.page-header.hero {
+    position: relative;
+    justify-content: center;
+    text-align: center;
+    padding-top: 6px;
+}
+
+.page-header.hero h1 {
+    font-size: 3rem;
+}
+
+.page-header.hero .glass-pill {
+    position: absolute;
+    top: 0;
+    right: 0;
 }
 
 /* ============ Year selector card ============ */
@@ -381,10 +400,10 @@ body::after {
 .year-value {
     display: block;
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 300;
     font-size: 3rem;
     line-height: 1.05;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     color: var(--text);
     text-shadow: 0 0 28px rgba(255, 90, 31, 0.25);
 }
@@ -494,9 +513,9 @@ body::after {
 
 .stat-value {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 400;
     font-size: 1.9rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     line-height: 1.15;
     color: var(--text);
 }
@@ -600,7 +619,7 @@ body::after {
     height: 100%;
     width: 100%;
     background: #0d1310;
-    border-radius: 18px;
+    border-radius: 24px;
 }
 
 #map .leaflet-tile,
@@ -785,6 +804,9 @@ body::after {
 }
 
 .insight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: 0.82rem;
     color: var(--text);
     line-height: 1.45;
@@ -1006,7 +1028,7 @@ tbody tr:hover {
 
 .about-card h3 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.25rem;
     margin: 10px 0 12px;
 }
@@ -1076,6 +1098,7 @@ tbody tr:hover {
         transform: translateX(-110%);
         transition: transform 0.25s ease;
         width: min(280px, 82vw);
+        background: var(--sidebar-bg);
     }
 
     .sidebar.open {
@@ -1088,8 +1111,18 @@ tbody tr:hover {
         padding: 20px 14px 32px;
     }
 
-    .page-header h1 {
+    .page-header h1,
+    .page-header.hero h1 {
         font-size: 1.9rem;
+    }
+
+    .page-header.hero {
+        padding-top: 0;
+    }
+
+    .page-header.hero .glass-pill {
+        position: static;
+        margin: 10px auto 0;
     }
 
     .year-card {

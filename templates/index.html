@@ -8,7 +8,7 @@
 {% endblock %}
 
 {% block content %}
-<div id="header" class="page-header">
+<div id="header" class="page-header hero">
     <div>
         <h1>Alberta Wildfire Tracker</h1>
         <p>Real wildfire data from the Government of Alberta (2006–2025)</p>
@@ -124,10 +124,30 @@
         <span>Key Insights</span>
     </div>
     <div class="insights-row" id="insights-row">
-        <div class="insight"><span id="insight-year">Loading insights…</span></div>
-        <div class="insight"><span id="insight-month"></span></div>
-        <div class="insight"><span id="insight-cause"></span></div>
-        <div class="insight"><span id="insight-region"></span></div>
+        <div class="insight">
+            <span class="stat-icon ember-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <span id="insight-year">Loading insights…</span>
+        </div>
+        <div class="insight">
+            <span class="stat-icon amber-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <span id="insight-month"></span>
+        </div>
+        <div class="insight">
+            <span class="stat-icon ember-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span id="insight-cause"></span>
+        </div>
+        <div class="insight">
+            <span class="stat-icon forest-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            </span>
+            <span id="insight-region"></span>
+        </div>
         <a class="btn-glass report-btn" href="/analytics">
             View Full Report
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

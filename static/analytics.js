@@ -2,7 +2,7 @@ Chart.defaults.font.family = "'Poppins', sans-serif";
 Chart.defaults.font.size = 10;
 
 const AXIS_STYLE = {
-    ticks: { color: 'rgba(190,198,210,0.6)' },
+    ticks: { color: 'rgba(200,205,215,0.65)' },
     grid: { color: 'rgba(255,255,255,0.06)' },
     border: { display: false }
 };
@@ -70,7 +70,7 @@ fetch('/api/analytics')
                 plugins: {
                     legend: {
                         position: 'right',
-                        labels: { color: 'rgba(190,198,210,0.8)', boxWidth: 10, padding: 12 }
+                        labels: { color: 'rgba(200,205,215,0.8)', boxWidth: 10, padding: 12 }
                     }
                 }
             }

@@ -6,7 +6,7 @@
     <title>{% block title %}Alberta Wildfire Tracker{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css"/>
     {% block head %}{% endblock %}
 </head>
@@ -15,7 +15,7 @@
 
     <header class="topbar">
         <div class="brand">
-            <img class="brand-logo brand-logo-sm" src="/static/img/logo.svg" alt="Alberta Wildfire logo"/>
+            <span class="brand-flame brand-flame-sm" aria-hidden="true">🔥</span>
             <span class="brand-text">Alberta Wildfire</span>
         </div>
         <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -25,7 +25,7 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="brand brand-vertical">
-            <img class="brand-logo" src="/static/img/logo.svg" alt="Alberta Wildfire logo"/>
+            <span class="brand-flame" aria-hidden="true">🔥</span>
             <div>
                 <span class="brand-text">Alberta Wildfire</span>
                 <span class="brand-sub">Intelligence</span>

@@ -165,7 +165,7 @@ function updateMonthSpark(monthCounts) {
 /* --- Main charts --- */
 
 const AXIS_STYLE = {
-    ticks: { color: 'rgba(190,198,210,0.6)' },
+    ticks: { color: 'rgba(200,205,215,0.65)' },
     grid: { color: 'rgba(255,255,255,0.06)' },
     border: { display: false }
 };
@@ -192,8 +192,8 @@ function updateCharts(fires) {
             labels: sortedCauses.map(c => c[0]),
             datasets: [{
                 data: sortedCauses.map(c => c[1]),
-                backgroundColor: 'rgba(255,149,0,0.85)',
-                hoverBackgroundColor: '#ff9500',
+                backgroundColor: 'rgba(255,90,31,0.8)',
+                hoverBackgroundColor: '#ff5a1f',
                 borderRadius: 5,
                 borderSkipped: false
             }]
@@ -316,4 +316,26 @@ resetBtn.addEventListener('click', () => {
     renderFires(allFires);
     updateStats(allFires);
     updateCharts(allFires);
+});
+
+/* --- Location search: geocode within Alberta and pan the map --- */
+
+const searchInput = document.querySelector('.map-search input');
+searchInput.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const query = searchInput.value.trim();
+    if (!query) return;
+    const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
+        encodeURIComponent(query + ', Alberta, Canada');
+    fetch(url)
+        .then(r => r.json())
+        .then(results => {
+            if (results.length) {
+                map.setView([parseFloat(results[0].lat), parseFloat(results[0].lon)], 9);
+            } else {
+                searchInput.value = '';
+                searchInput.placeholder = 'No match — try again';
+            }
+        })
+        .catch(() => {});
 });

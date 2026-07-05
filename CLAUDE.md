@@ -6,10 +6,12 @@ A full-stack wildfire data visualization app for Alberta, Canada. Flask backend 
 Built by a Grade 12 student as a university portfolio project. Code quality and visual polish both matter — this will be shown to admissions committees and scholarship panels.
 
 ## Architecture (do not change without asking)
-- `app.py` — Flask backend. Two routes: `/` serves index.html, `/api/fires` returns fire JSON
-- `templates/index.html` — single page
+- `app.py` — Flask backend. Page routes: `/` (dashboard), `/map`, `/analytics`, `/causes`, `/about`. API routes: `/api/fires`, `/api/analytics`, `/api/causes`
+- `templates/base.html` — shared shell (sidebar, background, fonts); all pages extend it
+- `templates/index.html`, `map.html`, `analytics.html`, `causes.html`, `about.html` — one per route
 - `static/style.css` — all styles
-- `static/map.js` — all frontend logic (map, charts, filters, stats)
+- `static/map.js` — dashboard logic (map, charts, filters, stats, insights)
+- `static/explorer.js`, `analytics.js`, `causes.js` — per-page logic
 - `data/wildfires.csv` — source data. NEVER modify this file.
 
 ## Hard rules
