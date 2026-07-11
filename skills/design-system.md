@@ -107,8 +107,15 @@ Every config: `responsive: true, maintainAspectRatio: false`.
 
 ## Responsive
 - 1180px: stats 2-col, insights 2-col, analytics/causes grids 1-col
-- 768px: sidebar → hamburger, all grids 1-col, hero pill goes static/centered, title 1.9rem
-- Nothing overflows at 375px
+- 768px: sidebar → hamburger drawer (dim backdrop, tap outside or Escape closes, focus returns to the toggle), all grids 1-col, hero pill goes static/centered
+- Mobile type (≤768px): page titles 1.8rem, KPI numbers 2rem, body 0.9rem, labels never below 0.7rem
+- Mobile spacing: card padding 16px, 12px gap between stacked cards, 14px page side padding
+- Mobile charts: chart cards fixed at 260px; doughnut canvas capped at 240px with its legend below the chart; x-axis labels rotated 45°, tick font 10px; cause bar charts show only the top 8 causes (JS checks matchMedia 768px)
+- Mobile tables: scroll horizontally inside .table-scroll (grid cards need min-width: 0 so the page never widens)
+- Mobile map: min-height 380px, legend 0.7rem bottom-left, density pill top row beside the 44px zoom control
+- Touch targets ≥44px: nav toggle, nav links, buttons, selects, zoom/layer buttons, slider hit area
+- 480px: year card stacks vertically, year number 2rem, pills allowed to wrap
+- Nothing overflows at 375px — no horizontal scrollbar on any page
 
 ## Forbidden
 - Bright/cream backgrounds

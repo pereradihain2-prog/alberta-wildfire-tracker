@@ -355,6 +355,23 @@ body::after {
     line-height: 1.5;
 }
 
+/* Dim backdrop behind the mobile nav drawer (display: block under 768px) */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    background: rgba(10, 14, 20, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.sidebar-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
 /* ============ Buttons ============ */
 
 .btn-glass,
@@ -1155,8 +1172,21 @@ tbody tr:hover {
 }
 
 @media (max-width: 768px) {
+    body {
+        font-size: 0.9rem;
+        overflow-x: hidden;
+    }
+
     .topbar {
         display: flex;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
     }
 
     .sidebar {
@@ -1174,6 +1204,19 @@ tbody tr:hover {
         box-shadow: 24px 0 60px rgba(0, 0, 0, 0.6);
     }
 
+    .sidebar-backdrop {
+        display: block;
+    }
+
+    .nav-link {
+        min-height: 44px;
+    }
+
+    .btn-glass,
+    .btn-ghost {
+        min-height: 44px;
+    }
+
     .content {
         margin-left: 0;
         padding: 20px 14px 32px;
@@ -1181,7 +1224,7 @@ tbody tr:hover {
 
     .page-header h1,
     .page-header.hero h1 {
-        font-size: 1.9rem;
+        font-size: 1.8rem;
     }
 
     .page-header.hero {
@@ -1193,53 +1236,227 @@ tbody tr:hover {
         margin: 10px auto 0;
     }
 
+    /* Label floor: no label below 0.7rem on mobile */
+    .eyebrow,
+    .stat-label,
+    .chart-head h3,
+    .chart-head .glass-pill,
+    th,
+    .map-title,
+    .brand-sub,
+    .insights-head,
+    .filter-label {
+        font-size: 0.7rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+
     .year-card {
         gap: 16px;
-        padding: 18px;
+        padding: 16px;
+        margin-bottom: 12px;
     }
 
     .year-value {
         font-size: 2.2rem;
     }
 
-    .charts-grid {
-        grid-template-columns: 1fr;
+    /* 44px-tall hit area; the visible track stays a 4px stripe */
+    #year-slider {
+        height: 44px;
+        background: linear-gradient(90deg, rgba(255, 90, 31, 0.65), rgba(255, 90, 31, 0.2)) left center / 100% 4px no-repeat;
+    }
+
+    #year-slider::-webkit-slider-thumb {
+        width: 26px;
+        height: 26px;
+    }
+
+    #year-slider::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
     }
 
     .stats-grid {
         grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .stat-card,
+    .table-card,
+    .breakdown-card,
+    .about-card,
+    .explorer-filters,
+    .insights-bar {
+        padding: 16px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .analytics-grid,
+    .causes-grid,
+    .about-grid {
+        gap: 12px;
+    }
+
+    /* Keep wide tables scrolling inside .table-scroll instead of
+       stretching the page (grid items default to min-width: auto) */
+    .analytics-grid > section,
+    .causes-grid > section {
+        min-width: 0;
+    }
+
+    .chart-box {
+        height: 260px;
+        padding: 16px;
+    }
+
+    .tall-chart {
+        height: 260px;
+        margin-bottom: 12px;
+    }
+
+    /* Doughnut: capped canvas; its legend moves below the chart (analytics.js) */
+    .doughnut-card {
+        height: auto;
+    }
+
+    .doughnut-card .chart-canvas-wrap {
+        flex: 0 0 auto;
+        height: 240px;
+    }
+
+    .table-card {
+        min-height: 0;
+    }
+
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #top-fires-table {
+        min-width: 560px;
+    }
+
+    #causes-table {
+        min-width: 440px;
     }
 
     .map-wrapper {
         height: 420px;
+        min-height: 380px;
+        margin-bottom: 12px;
     }
 
     .map-search {
         display: none;
     }
 
+    /* Clear of the 44px zoom control on the left */
     .map-title {
-        left: 16px;
-        top: 60px;
+        left: 64px;
+        top: 16px;
     }
 
     .map-layer-btn {
         top: 110px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .map-legend {
+        bottom: 12px;
+        left: 12px;
+        padding: 8px 12px;
+        font-size: 0.7rem;
+    }
+
+    .legend-item {
+        line-height: 1.7;
+    }
+
+    #map .leaflet-control-zoom a,
+    #explorer-map .leaflet-control-zoom a {
+        width: 44px;
+        height: 44px;
+        line-height: 44px;
+        font-size: 20px;
     }
 
     .insights-row {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .explorer-layout {
         grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .explorer-filters {
         position: static;
     }
 
+    .glass-select {
+        min-height: 44px;
+    }
+
     .explorer-map-wrap {
         height: 62vh;
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        margin-bottom: 20px;
+    }
+
+    .glass-pill {
+        white-space: normal;
+    }
+
+    .year-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .year-display {
+        min-width: 0;
+    }
+
+    .year-value {
+        font-size: 2rem;
+    }
+
+    .slider-track {
+        min-width: 0;
+    }
+
+    #reset-btn {
+        justify-content: center;
+    }
+
+    .chart-head {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .insight {
+        padding-right: 0;
+    }
+
+    .split-legend {
+        flex-wrap: wrap;
+        gap: 8px 18px;
     }
 }

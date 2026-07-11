@@ -1,3 +1,5 @@
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
 Chart.defaults.font.family = "'Poppins', sans-serif";
 Chart.defaults.font.size = 10;
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -8,13 +10,16 @@ fetch('/api/causes')
     .then(r => r.json())
     .then(causes => {
         clearSkeletons();
+        // On mobile only the top 8 causes fit without hair-thin bars;
+        // the table below still lists every cause
+        const shownCauses = isMobile ? causes.slice(0, 8) : causes;
         new Chart(document.getElementById('causes-chart'), {
             type: 'bar',
             data: {
-                labels: causes.map(c => c.GENERAL_CAUSE),
+                labels: shownCauses.map(c => c.GENERAL_CAUSE),
                 datasets: [{
-                    data: causes.map(c => c.count),
-                    backgroundColor: causes.map(c =>
+                    data: shownCauses.map(c => c.count),
+                    backgroundColor: shownCauses.map(c =>
                         c.GENERAL_CAUSE === 'Lightning' ? 'rgba(74,222,128,0.8)' : 'rgba(255,90,31,0.8)'),
                     borderRadius: 5,
                     borderSkipped: false
@@ -26,7 +31,7 @@ fetch('/api/causes')
                 plugins: { legend: { display: false } },
                 scales: {
                     x: {
-                        ticks: { color: 'rgba(200,205,215,0.65)', autoSkip: false, maxRotation: 45, minRotation: 30 },
+                        ticks: { color: 'rgba(200,205,215,0.65)', autoSkip: false, maxRotation: 45, minRotation: isMobile ? 45 : 30 },
                         grid: { display: false },
                         border: { display: false }
                     },

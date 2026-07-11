@@ -30,8 +30,10 @@ let firesSpark, hectaresSpark, monthSpark;
 const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
+const MOBILE_MQ = window.matchMedia('(max-width: 768px)');
+
 Chart.defaults.font.family = "'Poppins', sans-serif";
-Chart.defaults.font.size = 9;
+Chart.defaults.font.size = MOBILE_MQ.matches ? 10 : 9;
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     Chart.defaults.animation = false;
 }
@@ -178,11 +180,18 @@ function updateCharts(fires) {
     const scopeText = currentYear === null ? 'All Years' : String(currentYear);
     document.querySelectorAll('.chart-scope').forEach(el => el.textContent = scopeText);
 
+    const mobile = MOBILE_MQ.matches;
+    const xTicks = mobile
+        ? { ...AXIS_STYLE.ticks, maxRotation: 45, minRotation: 45 }
+        : AXIS_STYLE.ticks;
+
     const causeCounts = {};
     fires.forEach(f => {
         causeCounts[f.GENERAL_CAUSE] = (causeCounts[f.GENERAL_CAUSE] || 0) + 1;
     });
     const sortedCauses = Object.entries(causeCounts).sort((a, b) => b[1] - a[1]);
+    // On mobile only the top 8 causes fit without hair-thin bars
+    const shownCauses = mobile ? sortedCauses.slice(0, 8) : sortedCauses;
 
     const monthCounts = Array(12).fill(0);
     fires.forEach(f => {
@@ -193,9 +202,9 @@ function updateCharts(fires) {
     causeChart = new Chart(document.getElementById('cause-chart'), {
         type: 'bar',
         data: {
-            labels: sortedCauses.map(c => c[0]),
+            labels: shownCauses.map(c => c[0]),
             datasets: [{
-                data: sortedCauses.map(c => c[1]),
+                data: shownCauses.map(c => c[1]),
                 backgroundColor: 'rgba(255,90,31,0.8)',
                 hoverBackgroundColor: '#ff5a1f',
                 borderRadius: 5,
@@ -207,7 +216,7 @@ function updateCharts(fires) {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                x: { ...AXIS_STYLE, grid: { display: false } },
+                x: { ...AXIS_STYLE, grid: { display: false }, ticks: xTicks },
                 y: { ...AXIS_STYLE, ticks: { ...AXIS_STYLE.ticks, maxTicksLimit: 5 } }
             }
         }
@@ -231,7 +240,7 @@ function updateCharts(fires) {
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                x: { ...AXIS_STYLE, grid: { display: false } },
+                x: { ...AXIS_STYLE, grid: { display: false }, ticks: xTicks },
                 y: { ...AXIS_STYLE, ticks: { ...AXIS_STYLE.ticks, maxTicksLimit: 5 } }
             }
         }

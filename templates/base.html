@@ -68,6 +68,8 @@
         </div>
     </aside>
 
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
     <main class="content" id="main">
         {% block content %}{% endblock %}
     </main>
@@ -75,9 +77,21 @@
     <script>
         const navToggle = document.getElementById('nav-toggle');
         const sidebar = document.getElementById('sidebar');
-        navToggle.addEventListener('click', () => {
-            const open = sidebar.classList.toggle('open');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+
+        function setSidebar(open) {
+            sidebar.classList.toggle('open', open);
+            sidebarBackdrop.classList.toggle('show', open);
             navToggle.setAttribute('aria-expanded', open);
+        }
+
+        navToggle.addEventListener('click', () => setSidebar(!sidebar.classList.contains('open')));
+        sidebarBackdrop.addEventListener('click', () => setSidebar(false));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+                setSidebar(false);
+                navToggle.focus();
+            }
         });
 
         // Staggered entrance for glass panels (CSS animation is disabled

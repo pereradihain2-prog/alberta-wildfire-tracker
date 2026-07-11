@@ -1,3 +1,5 @@
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
 Chart.defaults.font.family = "'Poppins', sans-serif";
 Chart.defaults.font.size = 10;
 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -49,7 +51,13 @@ fetch('/api/analytics')
                     }
                 },
                 scales: {
-                    x: { ...AXIS_STYLE, grid: { display: false } },
+                    x: {
+                        ...AXIS_STYLE,
+                        grid: { display: false },
+                        ticks: isMobile
+                            ? { ...AXIS_STYLE.ticks, maxRotation: 45, minRotation: 45 }
+                            : AXIS_STYLE.ticks
+                    },
                     y: { ...AXIS_STYLE, ticks: { ...AXIS_STYLE.ticks, maxTicksLimit: 6 } }
                 }
             }
@@ -73,8 +81,8 @@ fetch('/api/analytics')
                 cutout: '58%',
                 plugins: {
                     legend: {
-                        position: 'right',
-                        labels: { color: 'rgba(200,205,215,0.8)', boxWidth: 10, padding: 12 }
+                        position: isMobile ? 'bottom' : 'right',
+                        labels: { color: 'rgba(200,205,215,0.8)', boxWidth: 10, padding: isMobile ? 8 : 12 }
                     }
                 }
             }
