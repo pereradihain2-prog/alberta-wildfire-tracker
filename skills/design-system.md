@@ -65,7 +65,7 @@ background:
 The image is local (static/img/forest.jpg). The final gradient is the fallback if it fails. A subtle grain overlay sits on body::after at 0.05 opacity. Do not add more glows or gradients.
 
 ## Sidebar (shared, every page)
-Fixed left, 240px, full glass recipe. Top: Lucide flame SVG in var(--ember) with ember drop-shadow + "Alberta Wildfire" (Poppins 600) + "Intelligence" beneath (JetBrains Mono, uppercase, small, var(--smoke)).
+Fixed left, 240px, full glass recipe. Top: the brand logo (static/img/logo.png — flame-in-map-pin, transparent PNG, 62px, ember drop-shadow so it floats on the glass) + "Alberta Wildfire" (Poppins 600) + "Intelligence" beneath (JetBrains Mono, uppercase, small, var(--smoke)). The same logo at 28px sits in the mobile topbar and serves as the favicon.
 - Nav links: Inter 500, icon + label, radius 14px, 3px transparent left border
 - Active: ember-tinted background, 3px var(--ember) left border, var(--ember) text
 - Hover: glass lift (translateX 2px) + subtle glow
@@ -73,7 +73,7 @@ Fixed left, 240px, full glass recipe. Top: Lucide flame SVG in var(--ember) with
 - Under 768px: collapses behind a top hamburger bar; the open sidebar uses var(--sidebar-bg) for contrast over content
 
 ## Icons
-All icons are inline Lucide SVGs (lucide.dev): `fill="none" stroke="currentColor" stroke-width="2"`, sized 18–22px (15px ok for dense inline spots like insights). They inherit color from the parent, so tint via the `.ember-icon` / `.forest-icon` / `.amber-icon` wrapper classes. Set: flame (logo + causes + fires KPI), layout-dashboard, map, bar-chart-3, info (nav); trees, triangle-alert, calendar (KPIs). NO emoji anywhere, NO icon fonts, NO image icons.
+All icons are inline Lucide SVGs (lucide.dev): `fill="none" stroke="currentColor" stroke-width="2"`, sized 18–22px (15px ok for dense inline spots like insights). They inherit color from the parent, so tint via the `.ember-icon` / `.forest-icon` / `.amber-icon` wrapper classes. Set: flame (causes + fires KPI), layout-dashboard, map, bar-chart-3, info (nav); trees, triangle-alert, calendar (KPIs). NO emoji anywhere, NO icon fonts, NO image icons — the only image is the brand logo (static/img/logo.png).
 
 ## Motion (calm and expensive-feeling, never bouncy)
 Everything respects prefers-reduced-motion — CSS animations die via the global reset; JS (countUp, Chart.js) checks matchMedia explicitly.

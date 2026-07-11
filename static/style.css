@@ -244,14 +244,17 @@ body::after {
     padding: 6px 8px 14px;
 }
 
-.brand-flame {
-    display: inline-flex;
-    color: var(--ember);
-    filter: drop-shadow(0 6px 20px rgba(255, 90, 31, 0.45));
+.brand-logo {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 22px rgba(255, 90, 31, 0.4));
 }
 
-.brand-flame-sm {
-    filter: drop-shadow(0 2px 10px rgba(255, 90, 31, 0.4));
+.brand-logo-sm {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 2px 10px rgba(255, 90, 31, 0.35));
 }
 
 .brand-text {
